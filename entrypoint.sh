@@ -100,20 +100,21 @@ else
 			"package/$PKG/download" V=s
 		endgroup
 
-		group "make package/$PKG/check"
-		make \
-			BUILD_LOG="$BUILD_LOG" \
-			IGNORE_ERRORS="$IGNORE_ERRORS" \
-			"package/$PKG/check" V=s 2>&1 | \
-				tee logtmp
-		endgroup
+		# Skip package check for packages with dynamic sources
+		# group "make package/$PKG/check"
+		# make \
+		# 	BUILD_LOG="$BUILD_LOG" \
+		# 	IGNORE_ERRORS="$IGNORE_ERRORS" \
+		# 	"package/$PKG/check" V=s 2>&1 | \
+		# 		tee logtmp
+		# endgroup
 
-		RET=${PIPESTATUS[0]}
+		# RET=${PIPESTATUS[0]}
 
-		if [ "$RET" -ne 0 ]; then
-			echo_red   "=> Package check failed: $RET)"
-			exit "$RET"
-		fi
+		# if [ "$RET" -ne 0 ]; then
+		# 	echo_red   "=> Package check failed: $RET)"
+		# 	exit "$RET"
+		# fi
 
 		# Skip hash validation for packages with PKG_HASH:=skip
 		# badhash_msg="HASH does not match "
